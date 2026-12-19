@@ -8,16 +8,16 @@
   color-scheme: light;
 
   /* Light Mode palette */
-  --bg: #F8F4EB;
+  --bg: #f7f0e1;
   --bg-2: #C7D3C0;
-  --surface: #FFFCF6;
+  --surface: #fbf6ec;
   --surface-2: #F2D6A9;
   --border: rgba(4, 52, 76, 0.12);
   --border-strong: rgba(4, 52, 76, 0.24);
-  --text: #04344C;
+  --text: #08405c;
   --muted: #526B70;
   --violet: #8FA28A;
-  --cyan: #AC7C53;
+  --cyan: #af7949;
   --pink: #896315;
   --accent: #896315;
   --grad: linear-gradient(135deg, #04344C 0%, #896315 58%, #AC7C53 100%);
@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
 }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons ----------
 .btn {
   display: inline-flex;
   align-items: center;
@@ -130,7 +130,7 @@ a { color: inherit; text-decoration: none; }
   color: var(--text);
   background: rgba(255, 249, 239, 0.72);
 }
-.btn-ghost:hover { border-color: var(--border-strong); background: var(--surface); transform: translateY(-2px); }
+.btn-ghost:hover { border-color: var(--border-strong); background: var(--surface); transform: translateY(-2px); } */
 
 /* ---------- nav ---------- */
 .nav {
@@ -844,6 +844,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- footer ---------- */
 .footer {
+  text-align: center;
   border-top: 2px solid var(--border);
   border-color-top: #C7D3C0;
   padding: 4.5rem 0 2rem;
@@ -858,6 +859,7 @@ a { color: inherit; text-decoration: none; }
 .footer-brand p { color: var(--muted); font-size: 0.92rem; max-width: 280px; margin: 1rem 0 1.5rem; }
 .social { display: flex; gap: 0.6rem; }
 .social a {
+  text-align: center;
   width: 50px; height: 50px;
   border: 2px solid var(--border);
   border-radius: 10px;
@@ -870,9 +872,9 @@ a { color: inherit; text-decoration: none; }
   size: 30px;
 }
 .social a:hover {
-    color: #eeb94e;
+    color: #f3b333;
     border-color: var(--muted);
-    background: #9bb495;
+    background-color: #04344C;
     transform: translateY(-5px);
     size: 20px;
    }
@@ -940,7 +942,7 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
   z-index: -1;
   opacity: 0;
-  transition: opacity 180ms ease;
+  transition: opacity 40ms ease;
   background: radial-gradient(
     circle 160px at var(--glow-x, 50%) var(--glow-y, 50%),
     #CDB19086 ,
@@ -978,7 +980,7 @@ a { color: inherit; text-decoration: none; }
   .nav-links {
     position: fixed;
     top: 0; right: 0;
-    height: 100dvh;
+    height: 10dvh;
     width: min(320px, 82vw);
     background: rgba(242, 214, 169, 0.98);
     backdrop-filter: blur(20px);
@@ -993,7 +995,7 @@ a { color: inherit; text-decoration: none; }
   .nav-links.open { transform: none; }
  .nav-links a {
   display: inline-block;
-  transition: transform 0.5s var(--ease), color 0.3s ease;
+  transition: transform 0.2s var(--ease), color 0.3s ease;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--muted);
@@ -1009,9 +1011,9 @@ a { color: inherit; text-decoration: none; }
   height: 2px;
   border-radius: 2px;
   background: var(--grad);
-  transform: scaleX(0);
+  /* transform: scaleX(0);
   transform-origin: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease; */
 }
 .nav-links a.active::after {
   transform: scaleX(1);}
@@ -1115,8 +1117,7 @@ body {
     right: 0;
     width: min(320px, 100%);
     height: auto;
-    max-height: calc(100dvh - 100px);
-    overflow-y: auto;
+    overflow-y: hidden;
     padding: 1rem 1.25rem;
     gap: 0.75rem;
     flex-direction: column;
@@ -1138,4 +1139,56 @@ body {
   }
 }
 
+/* ---------- Mobile Navigation ---------- */
 
+@media (max-width: 860px) {
+
+  .nav {
+    width: calc(100% - 20px);
+    max-width: none;
+  }
+
+  .nav-inner {
+    width: 100%;
+    height: 65px;
+    padding: 0 12px;
+    justify-content: center;
+  }
+
+  /* حذف دکمه همبرگری */
+  .burger {
+    display: none !important;
+  }
+
+  /* نمایش لینک‌ها به صورت افقی */
+  .nav-links {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: auto;
+
+    padding: 0;
+    gap: clamp(12px, 4vw, 25px);
+
+    background: transparent;
+    backdrop-filter: none;
+
+    transform: none;
+    border: none;
+    overflow-x: auto;
+  }
+
+  .nav-links a {
+    flex-shrink: 0;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+}  
