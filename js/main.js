@@ -1,5 +1,44 @@
 
-(() => {
+(() => { 
+  /* ---------- Hero typing effect ---------- */
+const typingText = document.getElementById('typingText');
+
+if (typingText) {
+  const text = "We design and develop modern, visually engaging websites that combine creativity, functionality, and seamless user experiences to help brands stand out in the digital world";
+
+  let index = 0;
+  let deleting = false;
+
+  function typeWriter() {
+    if (!deleting) {
+      typingText.textContent = text.substring(0, index + 1);
+      index++;
+
+      if (index === text.length) {
+        deleting = true;
+        setTimeout(typeWriter, 2500);
+        return;
+      }
+
+      setTimeout(typeWriter, 40);
+    } else {
+      typingText.textContent = text.substring(0, index - 1);
+      index--;
+
+      if (index === 0) {
+        deleting = false;
+        setTimeout(typeWriter, 2000);
+        return;
+      }
+
+      setTimeout(typeWriter, 55);
+    }
+  }
+
+  typeWriter();
+}
+
+
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
