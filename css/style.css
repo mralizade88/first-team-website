@@ -94,7 +94,11 @@ a { color: inherit; text-decoration: none; }
 .section-head.center { margin-inline: auto; text-align: center; }
 
 .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.2rem;
+}
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
 
 /* ---------- buttons ---------- */
@@ -918,7 +922,7 @@ a { color: inherit; text-decoration: none; }
   border-top: 1px solid var(--border);
   margin-top: 3rem;
   padding-top: 1.5rem;
-  color: #F7F4ED;
+  color: #526B70;
   font-size: 0.85rem;
 }
 
