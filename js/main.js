@@ -262,8 +262,8 @@ canvas.style.height = `${height}px`;
         const y = stream.y - trail * fontSize;
         if (y < -fontSize || y > height + fontSize) continue;
 
-        const opacity = 0.025 + (1 - trail / stream.length) * 0.6;
-        context.fillStyle = `rgba(216, 194, 154, ${opacity})`;
+        const opacity = 0.025 + (1 - trail / stream.length) * 0.52;
+        context.fillStyle = `rgba(173, 205, 164, ${opacity})`;
         context.fillText(Math.random() < 0.5 ? '0' : '1', stream.x, y);
       }
 
@@ -312,3 +312,34 @@ canvas.style.height = `${height}px`;
   resize();
   start();
 })();
+const teamViewport = document.querySelector(".team-viewport");
+const teamTrack = document.getElementById("teamTrack");
+
+const teamPrev = document.getElementById("teamPrev");
+const teamNext = document.getElementById("teamNext");
+
+if (teamViewport && teamTrack && teamPrev && teamNext) {
+
+  function moveCards(direction) {
+    const card = teamTrack.querySelector(".team-card");
+
+    if (!card) return;
+
+    const gap = 20;
+    const moveAmount = card.offsetWidth + gap;
+
+    teamViewport.scrollBy({
+      left: direction * moveAmount,
+      behavior: "smooth"
+    });
+  }
+
+  teamNext.addEventListener("click", () => {
+    moveCards(1);
+  });
+
+  teamPrev.addEventListener("click", () => {
+    moveCards(-1);
+  });
+
+}
