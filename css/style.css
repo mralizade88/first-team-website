@@ -2,6 +2,7 @@
    NOVA DIGITAL — global stylesheet
    ============================================================ */
 
+
 *,
 *::before,
 *::after {
@@ -14,20 +15,21 @@
   color-scheme: light;
 
   /* Light Mode palette */
-  --bg: #f7f0e1;
-  --bg-2: #c7d3c0;
-  --surface: #fbf6ec;
-  --surface-2: #f2d6a9;
-  --border: rgba(4, 52, 76, 0.12);
+  --bg: rgba(245, 240, 224, 0.956);
+  --surface: #fcf1d5;
+  --surface-2: #f3e8d2;
+  --border: #f3e8d2;
   --border-strong: rgba(4, 52, 76, 0.24);
-  --text: #08405c;
+  --text: #375d4b;
   --muted: #526b70;
   --violet: #adcda4;
-  --cyan: #af7949;
-  --pink: #896315;
-  --accent: #896315;
-  --grad: linear-gradient(135deg, #04344c 0%, #896315 58%, #ac7c53 100%);
-  --grad-soft: linear-gradient(135deg, rgba(143, 162, 138, 0.18), rgba(172, 124, 83, 0.14));
+  --accent: rgb(193, 154, 63);
+  /* --pink: #896315; */
+  /* typing cursor */
+  --grad: linear-gradient(135deg, #04344c 0%,
+   #896315 58%, #ac7c53 100%);
+  --grad-soft: linear-gradient(135deg, rgba(143, 162, 138, 0.18),
+   rgba(172, 124, 83, 0.14));
   --radius: 18px;
   --font-display: "Lora", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
@@ -82,11 +84,11 @@ a {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: #cdb190;
+  background: rgba(226, 177, 61, 0.956);
   border-radius: 8px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #ac7c53;
+  background: rgb(188, 148, 56);
 }
 
 /* ---------- utilities ---------- */
@@ -100,7 +102,7 @@ a {
   position: relative;
 }
 .grad-text {
-  background: #67845f;
+  background: var(--accent);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -114,7 +116,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--text);
 }
 .eyebrow::before {
   width: 8px;
@@ -160,9 +162,7 @@ a {
   backdrop-filter: blur(16px);
   border: 1px solid var(--border);
   border-radius: 30px;
-  transition:
-    border-color 0.3s,
-    backdrop-filter 0.3s;
+  transition: border-color 0.3s, backdrop-filter 0.3s;
 }
 .nav-inner {
   display: flex;
@@ -177,7 +177,6 @@ a {
 }
 .nav-links a {
   display: inline-block;
-
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--muted);
@@ -186,7 +185,9 @@ a {
 }
 .nav-links a:hover {
   transform: translateY(-5px);
-  color: #896315;
+  color:  var(--accent);
+  transition-duration: 0.18s;
+  transition-timing-function: ease-in-out;
 }
 .nav-links a.active {
   color: var(--muted);
@@ -304,7 +305,7 @@ a {
   margin-top: 1.1rem;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .card-link .arr {
   transition: transform 0.25s var(--ease);
@@ -390,7 +391,7 @@ a {
 .faq-q .plus {
   font-family: var(--font-display);
   font-size: 1.35rem;
-  color: var(--cyan);
+  color: var(--accent);
   transition: transform 0.35s var(--ease);
   line-height: 1;
 }
@@ -421,6 +422,7 @@ a {
   flex-wrap: wrap;
   margin-bottom: 2.6rem;
 }
+
 .filter-btn {
   padding: 0.55rem 1.15rem;
   border-radius: 999px;
@@ -490,7 +492,7 @@ a {
 .t-violet {
   background: linear-gradient(135deg, #04344c, #8fa28a);
 }
-.t-cyan {
+.t-accent {
   background: linear-gradient(135deg, #04344c, #8fa28a);
 }
 .t-pink {
@@ -531,7 +533,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--accent);
   border: 1px solid rgba(172, 124, 83, 0.35);
   padding: 0.28rem 0.75rem;
   border-radius: 999px;
@@ -643,7 +645,7 @@ a {
   font-family: var(--font-display);
   font-size: 0.85rem;
   letter-spacing: 0.18em;
-  color: var(--cyan);
+  color: var(--accent);
   font-weight: 600;
 }
 .svc h3 {
@@ -752,7 +754,7 @@ a {
   text-align: center;
   padding: 2.2rem 1.5rem;
 }
-.avatar-lg {
+/* .avatar-lg {
   width: 74px;
   height: 74px;
   margin: 0 auto 1.1rem;
@@ -770,7 +772,7 @@ a {
 }
 .avatar-lg.a3 {
   background: #c7d3c0;
-}
+} */
 .team-card h3 {
   font-size: 1.05rem;
 }
@@ -793,7 +795,7 @@ a {
   top: 8px;
   bottom: 8px;
   width: 2px;
-  background: linear-gradient(180deg, var(--violet), var(--cyan), transparent);
+  background: linear-gradient(180deg, var(--violet), var(--accent), transparent);
 }
 .t-item {
   position: relative;
@@ -817,7 +819,7 @@ a {
   display: block;
   font-size: 0.8rem;
   letter-spacing: 0.15em;
-  color: var(--cyan);
+  color: var(--accent);
   font-weight: 600;
   margin-bottom: 0.25rem;
 }
@@ -933,7 +935,7 @@ a {
   color: var(--text);
 }
 .check input:checked + span::before {
-  background: var(--cyan);
+  background: var(--accent);
 }
 .form-note {
   font-size: 0.8rem;
@@ -980,7 +982,7 @@ a {
   background: var(--grad-soft);
   display: grid;
   place-items: center;
-  color: var(--cyan);
+  color: var(--accent);
 }
 .info-card b {
   display: block;
@@ -1013,7 +1015,7 @@ a {
 .next-num {
   font-family: var(--font-display);
   font-weight: 700;
-  color: var(--cyan);
+  color: var(--accent);
   font-size: 0.9rem;
 }
 .next span:last-child {
@@ -1075,15 +1077,15 @@ a {
   border-radius: 10px;
   display: grid;
   place-items: center;
-  color: var(--muted);
+  color: #375d4b;
   transition: all 0.28s var(--ease);
 }
 .social svg {
-  size: 30px;
+  size: 20px;
 }
 .social a:hover {
-  color: #f0ad25;
-  background-color: #04344c;
+  color: var(--accent);
+  background-color: var(--text);
   transform: translateY(-5px);
   size: 20px;
 }
@@ -1393,7 +1395,7 @@ body {
   font-size: 18px;
   cursor: pointer;
   transition: 0.2s ease;
-}
+} */
 
 .team-arrow:hover {
   background: var(--accent);
@@ -1444,4 +1446,7 @@ body {
   50% {
     opacity: 0;
   }
+}
+.icon-footer {
+ font-size : 140%;
 }

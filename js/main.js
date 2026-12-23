@@ -243,8 +243,8 @@ Promise.all([loadPart('site-header', 'header.html'), loadPart('site-footer', 'fo
         const y = stream.y - trail * fontSize;
         if (y < -fontSize || y > height + fontSize) continue;
 
-        const opacity = 0.025 + (1 - trail / stream.length) * 0.52;
-        context.fillStyle = `rgba(173, 205, 164, ${opacity})`;
+        const opacity = 0.025 + (1 - trail / stream.length) * 0.45;
+        context.fillStyle = `rgba(55, 93, 75, ${opacity})`;
         context.fillText(Math.random() < 0.5 ? '0' : '1', stream.x, y);
       }
 
