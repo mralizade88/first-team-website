@@ -4,7 +4,7 @@
 
   if (typingText) {
     const text =
-      'We design and develop modern, visually engaging websites that combine creativity, functionality, and seamless user experiences to help brands stand out in the digital world';
+      'Stand out in the Modern World with a Team that is Dedicated to Your Success.';
 
     let index = 0;
     let deleting = false;
@@ -180,6 +180,19 @@ async function loadPart(id, filename) {
 
 Promise.all([loadPart('site-header', 'header.html'), loadPart('site-footer', 'footer.html')])
   .then(() => {
+    const header = document.querySelector('#site-header .nav');
+
+if (header) {
+  const stickyAfter = 60;
+
+  const updateHeaderPosition = () => {
+    header.classList.toggle('is-fixed', window.scrollY >= stickyAfter);
+  };
+
+  updateHeaderPosition();
+  window.addEventListener('scroll', updateHeaderPosition, { passive: true });
+}
+
     const currentPath = window.location.pathname;
     document.querySelectorAll('#navLinks a').forEach((link) => {
       const linkPath = new URL(link.href).pathname;
@@ -214,6 +227,7 @@ Promise.all([loadPart('site-header', 'header.html'), loadPart('site-footer', 'fo
   function resize() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
     width = window.innerWidth;
+    canvas.style.height = '0px';
     height = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
     canvas.width = Math.ceil(width * pixelRatio);
     canvas.height = Math.ceil(height * pixelRatio);
@@ -241,16 +255,17 @@ Promise.all([loadPart('site-header', 'header.html'), loadPart('site-footer', 'fo
     streams.forEach((stream) => {
       for (let trail = 0; trail < stream.length; trail += 1) {
         const y = stream.y - trail * fontSize;
-        if (y < -fontSize || y > height + fontSize) continue;
+        if (y < -fontSize || y > height) continue;
 
-        const opacity = 0.025 + (1 - trail / stream.length) * 0.45;
-        context.fillStyle = `rgba(55, 93, 75, ${opacity})`;
+        const opacity = 0.025 + (1 - trail / stream.length) * 0.26
+        ;
+        context.fillStyle = `rgba(231, 220, 200, ${opacity})`;
         context.fillText(Math.random() < 0.5 ? '0' : '1', stream.x, y);
       }
 
       if (animate) {
         stream.y += stream.speed;
-        if (stream.y - stream.length * fontSize > height && Math.random() > 0.975) {
+        if (stream.y - stream.length * fontSize > height) {
           stream.y = -Math.random() * height * 0.25;
           stream.speed = 0.28 + Math.random() * 0.5;
           stream.length = 5 + Math.floor(Math.random() * 11);
@@ -287,11 +302,20 @@ Promise.all([loadPart('site-header', 'header.html'), loadPart('site-footer', 'fo
     animationFrame = window.requestAnimationFrame(tick);
   }
 
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', start);
-  motionPreference.addEventListener?.('change', start);
-  resize();
-  start();
+ window.addEventListener('resize', resize, { passive: true });
+window.addEventListener('load', resize);
+document.addEventListener('visibilitychange', start);
+motionPreference.addEventListener?.('change', start);
+
+// وقتی ارتفاع صفحه عوض شد (لود فوتر، عکس‌ها و...) canvas دوباره اندازه شود
+let resizeTimer;
+new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(resize, 150);
+}).observe(document.body);
+
+resize();
+start();
 })();
 const teamViewport = document.querySelector('.team-viewport');
 const teamTrack = document.getElementById('teamTrack');
@@ -305,7 +329,7 @@ if (teamViewport && teamTrack && teamPrev && teamNext) {
 
     if (!card) return;
 
-    const gap = 20;
+    const gap = 5;
     const moveAmount = card.offsetWidth + gap;
 
     teamViewport.scrollBy({
