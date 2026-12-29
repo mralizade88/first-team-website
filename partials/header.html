@@ -1,0 +1,50 @@
+<!--
+  Shared header / nav for every page.
+  Edit it here once and every page updates.
+  Loaded by js/header.js into <div class="header-include"></div>.
+  The current page's nav link is highlighted automatically by js/header.js.
+-->
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+  </head>
+
+  <body>
+
+<a class="skip-link" href="#main">Skip to content</a> 
+<header class="site-header">
+  <div class="nav-inner">
+    <a class="logo" href="index.html" aria-label="Fravos home">
+      <span>Fravos<small>Web Design Team</small></span>
+      <span class="logo-mark" aria-hidden="true">✦</span>
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="navLinks"
+      aria-label="Open navigation"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a class="nav-cta btn nav-cta-btn" href="contact.html">Start a project</a>
+    </nav>
+  </div>
+</header>
+  </body>
+  
+  </html>
+
