@@ -603,6 +603,14 @@ p {
 }
 .feature-card {
   min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.feature-card .card-link {
+  margin-top: auto;
+  padding-top: 1.2rem;
+  align-self: flex-start;
 }
 .kicker {
   font-size: 0.76rem;
@@ -1311,7 +1319,7 @@ textarea:focus {
 }
 
 .social a:hover {
-  color: var(--cream, #f2e8d5);
+  color: var(--accent);
   background: var(--text-on-surface);
   border-color: var(--text-on-surface);
   transform: translateY(-5px);
