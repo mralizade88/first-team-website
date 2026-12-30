@@ -198,13 +198,29 @@ ${details}
 
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const fontSize = 17;
-  const streamGap = 31;
+  const streamGap = 22;
   let streams = [];
   let width = 0;
   let height = 0;
   let pixelRatio = 1;
   let animationFrame = 0;
   let lastFrame = 0;
+  let blockers = [];
+
+function collectBlockers() {
+  const selector = 'h1,h2,h3,h4,h5,h6,p,li,a,button,img,.card,.team-card,.panel';
+  blockers = [...document.querySelectorAll(selector)]
+    .map((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        left: r.left + window.scrollX - 24,
+        right: r.right + window.scrollX + 24,
+        top: r.top + window.scrollY - 24,
+        bottom: r.bottom + window.scrollY + 24,
+      };
+    })
+    .filter((r) => r.right > r.left && r.bottom > r.top);
+}
 
   function resize() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -216,6 +232,7 @@ ${details}
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    collectBlockers();
 
     const streamCount = Math.ceil(width / streamGap);
     streams = Array.from({ length: streamCount }, (_, index) => ({
@@ -237,6 +254,10 @@ ${details}
       for (let trail = 0; trail < stream.length; trail += 1) {
         const y = stream.y - trail * fontSize;
         if (y < -fontSize || y > height) continue;
+        const blocked = blockers.some(
+  (r) => stream.x > r.left && stream.x < r.right && y > r.top && y < r.bottom,
+);
+if (blocked) continue;
         const opacity = 0.025 + (1 - trail / stream.length) * 0.26;
         context.fillStyle = `rgba(231, 220, 200, ${opacity})`;
         context.fillText(Math.random() < 0.5 ? '0' : '1', stream.x, y);
@@ -302,3 +323,25 @@ ${details}
   resize();
   start();
 })();
+/* Team card typewriter — desktop hover only */
+if (window.matchMedia('(min-width: 901px) and (hover: hover)').matches) {
+  document.querySelectorAll('.team-card').forEach((card) => {
+    const p = card.querySelector('.team-info p');
+    if (!p) return;
+    const fullText = p.textContent.trim();
+    let timer;
+    card.addEventListener('mouseenter', () => {
+      clearInterval(timer);
+      p.textContent = '';
+      let i = 0;
+      timer = setInterval(() => {
+        p.textContent = fullText.slice(0, ++i);
+        if (i >= fullText.length) clearInterval(timer);
+      }, 18);
+    });
+    card.addEventListener('mouseleave', () => {
+      clearInterval(timer);
+      p.textContent = fullText;
+    });
+  });
+}

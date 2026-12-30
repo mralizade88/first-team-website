@@ -40,6 +40,7 @@
 
       markCurrentPage();
       initMobileNav();
+      initSmartNav();
     })
     .catch((error) => {
       console.error('Could not load the header:', error);
@@ -67,6 +68,48 @@
       link.classList.add('active');
       link.setAttribute('aria-current', 'page');
     });
+  }
+
+  /* Hide on scroll down, show again after only a small scroll up.
+     This MUST live here, not in js/main.js: the real <header> only
+     exists after the fetch above finishes, so any code in main.js
+     that looks for .site-header at page load finds nothing (null).
+     That is why the earlier fix did nothing even after retargeting
+     it to .site-header. */
+  function initSmartNav() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const y = window.scrollY;
+      const navOpen = document.querySelector('#navLinks')?.classList.contains('open');
+
+      if (navOpen || y <= 80) {
+        header.classList.remove('header-hidden');
+      } else if (y - lastY > 5) {
+        // Scrolling down: hide.
+        header.classList.add('header-hidden');
+      } else if (lastY - y > 5) {
+        // Scrolling up, even a little: show again.
+        header.classList.remove('header-hidden');
+      }
+      lastY = y;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
   }
 
   /* Mobile navigation toggle. */
