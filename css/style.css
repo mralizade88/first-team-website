@@ -941,7 +941,7 @@ p {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.5rem;
-  align-items: start;
+  align-items: stretch;
   width: min(1800px, calc(100vw - 24px));
   margin-left: 50%;
   transform: translateX(-50%);
@@ -995,6 +995,7 @@ p {
   flex-direction: column;
   gap: 0.45rem;
   flex: 1;
+  transition: .3s ease;
 }
 .team-info h3 {
   font-size: 130%;
@@ -1002,17 +1003,18 @@ p {
   font-weight: 900;
 }
 .team-role {
-  text-align: left;
+  text-align: center;
   font-size: 100%;
   font-weight: 800;
   /* letter-spacing: 0.1em; */
   color: var(--accent);
 }
-.team-info p {
+/* .team-info p {
   color: var(--muted-on-surface);
   font-size: 0.94rem;
   font-weight: 300;
-}
+  line-height: 20px;
+} */
 @media (min-width: 901px) and (hover: hover) {
   .team-info p {
     max-height: 0;
@@ -1020,10 +1022,10 @@ p {
     overflow: hidden;
     transition: max-height 0.45s var(--ease), opacity 0.3s;
   }
-  .team-card:hover .team-info p {
+  /* .team-card:hover .team-info p {
     max-height: 160px;
     opacity: 1;
-  }
+  } */
   .team-photo {
     transition: transform 0.4s var(--ease);
   }

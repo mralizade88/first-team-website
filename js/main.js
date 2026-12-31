@@ -351,3 +351,4 @@ if (window.matchMedia('(min-width: 901px) and (hover: hover)').matches) {
     });
   });
 }
+
