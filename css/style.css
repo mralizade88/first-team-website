@@ -43,7 +43,7 @@ body {
   isolation: isolate;
   position: relative;
   padding-top: 100px;
-  padding-left:30px;
+  /* padding-left: 30px; — left pillar commented out 2026-12-31 */
 }
 body::before {
   content: '';
@@ -274,7 +274,7 @@ p {
   color: var(--text-on-surface);
   box-shadow: 0 14px 40px rgba(20, 38, 30, 0.14);
   transition: transform 0.35s ease;
-
+  
   -webkit-backdrop-filter: none;
   will-change: transform;
 }
@@ -1089,11 +1089,11 @@ p {
   position: relative;
   overflow: hidden;
   border-radius: 28px;
-  background: linear-gradient(120deg, #f2e8d5, #e7dcc8 55%, #f7f0e3);
-  border: 1px solid rgba(158, 185, 154, 0.4);
+  background: rgba(242, 232, 213, 0.08);
+  border: 1px solid var(--border);
   padding: clamp(2.5rem, 6vw, 4.5rem);
   text-align: center;
-  color: var(--text-on-surface);
+  color: var(--text);
 }
 .cta-band::before {
   content: '';
@@ -1101,7 +1101,7 @@ p {
   width: 540px;
   height: 540px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(199, 120, 82, 0.18), transparent 62%);
+  background: radial-gradient(circle, rgba(205, 115, 73, 0.1), transparent 62%);
   top: -220px;
   left: 50%;
   transform: translateX(-50%);
@@ -1114,9 +1114,10 @@ p {
 .cta-band h2 {
   font-size: clamp(1.9rem, 3.8vw, 2.9rem);
   margin-bottom: 0.9rem;
+  color: var(--text);
 }
 .cta-band p {
-  color: var(--muted-on-surface);
+  color: var(--muted);
   max-width: 620px;
   margin: 0 auto;
 }
@@ -1124,12 +1125,20 @@ p {
   justify-content: center;
 }
 .cta-band .btn-primary {
-  background: var(--bg);
-  color: var(--surface);
+  background: var(--surface);
+  color: var(--text-on-surface);
+}
+.cta-band .btn-primary:hover {
+  background: var(--surface-2);
 }
 .cta-band .btn-secondary {
-  color: var(--text-on-surface);
-  border-color: rgba(55, 93, 75, 0.35);
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.cta-band .btn-secondary:hover {
+  border-color: var(--surface);
+  background: rgba(242, 232, 213, 0.08);
 }
 .contact-grid {
   display: grid;
@@ -1209,6 +1218,10 @@ textarea:focus {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr 1fr 1.2fr;
   gap: 2rem;
+  align-items: start;
+}
+.footer-col {
+  min-width: 0;
 }
 .footer h2,
 .footer h3 {
@@ -1248,8 +1261,25 @@ textarea:focus {
 .footer-col a:hover::after {
   transform: scaleX(1);
 }
+.footer .footer-col a.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.footer .footer-col a.card-link::after {
+  content: '→';
+  position: static;
+  height: auto;
+  background: none;
+  transform: none;
+  transition: transform 0.25s var(--ease);
+}
+.footer .footer-col a.card-link:hover::after {
+  transform: translateX(4px);
+}
 .footer-bottom {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
@@ -1316,7 +1346,7 @@ textarea:focus {
 }
 
 .social a:hover {
-  color: var(--cream, #f2e8d5);
+  color: var(--accent);
   background: var(--text-on-surface);
   border-color: var(--text-on-surface);
   transform: translateY(-5px);
@@ -1337,11 +1367,13 @@ textarea:focus {
 
   .footer-brand .logo {
     justify-content: center;
+    margin-bottom: 0.75rem;
   }
 
   .social {
     justify-content: center;
     flex-wrap: wrap;
+    margin-top: 0.25rem;
   }
 }
 
@@ -1526,6 +1558,11 @@ textarea:focus {
   .footer-bottom nav {
     justify-content: center;
   }
+  .footer-bottom nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
   .mini-cards {
     grid-template-columns: 1fr;
   }
@@ -1631,119 +1668,751 @@ main > section.trust-strip.stack-panel {
 }
 
 ::-webkit-scrollbar {
-  width: 25px;
+  width: 14px;
+  height: 14px;
 }
 ::-webkit-scrollbar-track {
-  background:
-    repeating-linear-gradient(90deg,#9a9a9a 0 1px,#d9d9d9 1px 3px,#ffffff 3px 5px),
-    linear-gradient(90deg,#bcbcbc 0%,#f8f8f8 28%,#ffffff 52%,#e7e7e7 78%,#bcbcbc 100%);
-  background-blend-mode: multiply;
+  background-color: var(--surface-2);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 196, 162, 0.6) 0 1px,
+      #f7f0e3 1px 3px,
+      rgba(231, 220, 200, 0.9) 3px 4px
+    ),
+    linear-gradient(90deg, #ab9b8a, #fff8ea 48%, #ab9b8a);
+  border-left: 1px solid #ab9b8a;
 }
 ::-webkit-scrollbar-thumb {
-  background:
-    repeating-linear-gradient(90deg,#8f8f8f 0 1px,#c4c4c4 1px 3px,#f4f4f4 3px 5px),
-    linear-gradient(90deg, #a8a8a8, #ffffff 45%, #9a9a9a);
-  background-blend-mode: multiply;
-  border: 1px solid #777777;
-  border-radius: 8px;
+  border: 1px solid #7c4a2f;
+  border-radius: 2px;
+  background-color: var(--accent);
+  background-image:
+    linear-gradient(180deg, #fff8ea 0 2px, #85725d 2px 4px, transparent 4px),
+    linear-gradient(0deg, #fff8ea 0 2px, #85725d 2px 4px, transparent 4px),
+    repeating-linear-gradient(
+      90deg,
+      rgba(124, 74, 47, 0.55) 0 1px,
+      #e0a37e 1px 3px,
+      var(--accent) 3px 4px
+    ),
+    linear-gradient(90deg, #a85f3d, #e8b08c 46%, #a85f3d);
+  background-size:
+    100% 12px,
+    100% 12px,
+    auto,
+    auto;
+  background-position: top, bottom, center, center;
+  background-repeat: no-repeat, no-repeat, repeat, repeat;
+}
+::-webkit-scrollbar-thumb:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 234, 0.7);
 }
 ::-webkit-scrollbar-button:vertical {
-  height: 22px;
-  border: 0px solid #9a9a9a;
+  display: block;
+  height: 24px;
+  background-color: #2c4a3c;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 24px;
 }
-::-webkit-scrollbar-button:vertical:decrement {
-  background:
-    radial-gradient(circle at 18% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 50% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 82% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 34% 70%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 4px),
-    radial-gradient(circle at 66% 70%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 4px),
-    linear-gradient(180deg,#cecece 0 11%,#dddddd 12% 18%,#dddddd 19% 25%,#e9e9e9 26% 34%,
-    #f4f4f4 35% 66%,#d3d2d2 67% 78%,#c9c9c9 79% 88%,#adadad 89% 96%,#979696 96% 99%,#969696 100%);
+::-webkit-scrollbar-button:vertical:start:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24' viewBox='0 0 18 24'%3E%3Crect x='0' y='1' width='18' height='3' fill='%23f2e8d5'/%3E%3Crect x='1' y='4' width='16' height='2' fill='%23ab9b8a'/%3E%3Ccircle cx='4' cy='11' r='3.2' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Ccircle cx='4' cy='11' r='1.1' fill='%23cd7349'/%3E%3Ccircle cx='14' cy='11' r='3.2' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Ccircle cx='14' cy='11' r='1.1' fill='%23cd7349'/%3E%3Crect x='2' y='16' width='14' height='2' fill='%23ab9b8a'/%3E%3Crect x='3' y='19' width='12' height='2' fill='%23e7dcc8'/%3E%3C/svg%3E");
 }
-::-webkit-scrollbar-button:vertical:increment {
-  background:
-  linear-gradient(180deg,#9a9a9a 0,#f4f4f4 18%,#ffffff 42%,
-  #c4c4c4 58%, #e2e2e2 72%,#ffffff 76% 92%,#9a9a9a 100%);
-} 
-
-.left-column {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 25px;
-  height: 100%;
-  z-index: 999;
-  pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg,#9a9a9a 0 1px,#d9d9d9 1px 3px,#ffffff 3px 5px),
-    linear-gradient(90deg,#bcbcbc 0%,#f8f8f8 28%,#ffffff 52%,#e7e7e7 78%,#bcbcbc 100%);
-  background-blend-mode: multiply;
+::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24' viewBox='0 0 18 24'%3E%3Crect x='3' y='2' width='12' height='2' fill='%23e7dcc8'/%3E%3Cellipse cx='9' cy='7' rx='7' ry='2.6' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Crect x='2' y='11' width='14' height='2' fill='%23ab9b8a'/%3E%3Cpath d='M3 14h12l2 4H1z' fill='%23e7dcc8'/%3E%3Crect x='0' y='19' width='18' height='3' fill='%23f2e8d5'/%3E%3C/svg%3E");
 }
 
-.left-column::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 25px;
-  height: 22px;
-  background:
-    radial-gradient(circle at 18% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 50% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 82% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 34% 70%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 4px),
-    radial-gradient(circle at 66% 70%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 4px),
-    linear-gradient(180deg,#cecece 0 11%,#dddddd 12% 18%,#dddddd 19% 25%,#e9e9e9 26% 34%,
-    #f4f4f4 35% 66%,#d3d2d2 67% 78%,#c9c9c9 79% 88%,#adadad 89% 96%,#979696 96% 99%,#969696 100%);
+::-webkit-scrollbar-button:vertical:start:increment,
+::-webkit-scrollbar-button:vertical:end:decrement,
+::-webkit-scrollbar-button:horizontal {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background: #2c4a3c;
 }
 
-.left-column::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 25px;
-  height: 22px;
-  background:
-    linear-gradient(180deg,#9a9a9a 0,#f4f4f4 18%,#ffffff 42%,
-    #c4c4c4 58%, #e2e2e2 72%,#ffffff 76% 92%,#9a9a9a 100%);
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: var(--accent) var(--surface-2);
+  }
 }
 
 /* ::-webkit-scrollbar {
-  width: 25px;
+  width: 15px;
+  height: 15px;
 }
 ::-webkit-scrollbar-track {
-  background:
-    repeating-linear-gradient(90deg,#5f5f5f 0 1px,#8a8a8a 1px 3px,#b5b5b5 3px 5px),
-    linear-gradient(90deg,#6e6e6e 0%,#a8a8a8 28%,#c4c4c4 52%,#8a8a8a 78%,#5f5f5f 100%);
-  background-blend-mode: multiply;
+  background-color: var(--surface-2);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 196, 162, 0.6) 0 1px,
+      #f7f0e3 1px 3px,
+      rgba(231, 220, 200, 0.9) 3px 4px
+    ),
+    linear-gradient(90deg, #ab9b8a, #fff8ea 48%, #ab9b8a);
+  border-left: 1px solid #ab9b8a;
 }
 ::-webkit-scrollbar-thumb {
-  background:
-    repeating-linear-gradient(90deg,#d9d9d9 0 1px,#f4f4f4 1px 3px,#ffffff 3px 5px),
-    linear-gradient(90deg, #e2e2e2, #ffffff 45%, #d9d9d9);
-  background-blend-mode: multiply;
-  border: 1px solid #b5b5b5;
-  border-radius: 8px;
+  border: 1px solid #ab9b8a;
+  border-radius: 2px;
+  background-color: var(--surface-2);
+  background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2715%27%20height%3D%27600%27%20viewBox%3D%270%200%2015%20600%27%3E%3Cpath%20d%3D%27M1.0%2010.0%20L9.2%2035.4%20L-1.2%2059.9%20L-1.2%2086.6%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%2060.0%20L4.6%2077.0%20L8.5%2093.8%20L4.3%20110.7%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20130.0%20L4.7%20149.0%20L-4.1%20166.2%20L1.9%20184.6%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20210.0%20L0.1%20227.6%20L-2.7%20245.1%20L-11.3%20260.5%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20300.0%20L-11.2%20323.0%20L-20.5%20347.2%20L-24.1%20373.0%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20390.0%20L12.3%20404.4%20L25.0%20417.6%20L23.7%20435.9%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20480.0%20L-8.2%20501.8%20L-17.9%20523.4%20L-30.4%20543.5%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20550.0%20L-17.4%20566.0%20L-28.0%20587.8%20L-37.9%20610.1%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M7.0%20120.0%20L-4.2%20136.6%20L-18.3%20150.7%20L-33.6%20163.6%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M7.0%20280.0%20L14.5%20298.5%20L19.3%20317.9%20L20.4%20337.9%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M7.0%20440.0%20L-0.2%20458.7%20L-6.0%20477.8%20L-23.0%20488.4%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%202.0%20L17.7%208.8%20L35.0%2016.8%20L42.4%2034.3%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%2018.0%20L2.5%2038.2%20L0.4%2058.4%20L8.0%2077.3%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%2035.0%20L-15.4%2042.2%20L-26.8%2054.8%20L-41.7%2063.1%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%20260.0%20L8.8%20276.5%20L14.8%20294.1%20L14.5%20312.8%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%20295.0%20L-5.7%20318.0%20L-17.6%20338.5%20L-18.4%20362.1%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%20330.0%20L-0.3%20347.7%20L0.3%20365.3%20L-0.0%20383.0%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"),
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 196, 162, 0.6) 0 1px,
+      #f7f0e3 1px 3px,
+      rgba(231, 220, 200, 0.9) 3px 4px
+    ),
+    linear-gradient(90deg, #ab9b8a, #fff8ea 48%, #ab9b8a);
+  background-size: 15px 100%, auto, auto;
+  background-repeat: no-repeat, repeat, repeat;
+}
+::-webkit-scrollbar-thumb:hover {
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 234, 0.7);
 }
 ::-webkit-scrollbar-button:vertical {
-  height: 22px;
-  border: 0px solid #9a9a9a;
+  display: block;
+  height: 24px;
+  background-color: #2c4a3c;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 18px 24px;
 }
-::-webkit-scrollbar-button:vertical:decrement {
-  background:
-    radial-gradient(circle at 18% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 50% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 82% 30%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 5px),
-    radial-gradient(circle at 34% 70%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 4px),
-    radial-gradient(circle at 66% 70%, #e4e4e4 0 0.5px, #c4c4c4 1px 2px, #8f8f8f 3px, transparent 4px),
-    linear-gradient(180deg,#cecece 0 11%,#dddddd 12% 18%,#dddddd 19% 25%,#e9e9e9 26% 34%,
-    #f4f4f4 35% 66%,#d3d2d2 67% 78%,#c9c9c9 79% 88%,#adadad 89% 96%,#979696 96% 99%,#969696 100%);
+::-webkit-scrollbar-button:vertical:start:decrement {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24' viewBox='0 0 18 24'%3E%3Crect x='0' y='1' width='18' height='3' fill='%23f2e8d5'/%3E%3Crect x='1' y='4' width='16' height='2' fill='%23ab9b8a'/%3E%3Ccircle cx='4' cy='11' r='3.2' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Ccircle cx='4' cy='11' r='1.1' fill='%23cd7349'/%3E%3Ccircle cx='14' cy='11' r='3.2' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Ccircle cx='14' cy='11' r='1.1' fill='%23cd7349'/%3E%3Crect x='2' y='16' width='14' height='2' fill='%23ab9b8a'/%3E%3Crect x='3' y='19' width='12' height='2' fill='%23e7dcc8'/%3E%3C/svg%3E");
 }
-::-webkit-scrollbar-button:vertical:increment {
-  background:
-  linear-gradient(180deg,#9a9a9a 0,#f4f4f4 18%,#ffffff 42%,
-  #c4c4c4 58%, #e2e2e2 72%,#ffffff 76% 92%,#9a9a9a 100%);
-} */
+::-webkit-scrollbar-button:vertical:end:increment {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24' viewBox='0 0 18 24'%3E%3Crect x='3' y='2' width='12' height='2' fill='%23e7dcc8'/%3E%3Cellipse cx='9' cy='7' rx='7' ry='2.6' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Crect x='2' y='11' width='14' height='2' fill='%23ab9b8a'/%3E%3Cpath d='M3 14h12l2 4H1z' fill='%23e7dcc8'/%3E%3Crect x='0' y='19' width='18' height='3' fill='%23f2e8d5'/%3E%3C/svg%3E");
+}
+::-webkit-scrollbar-button:vertical:start:increment,
+::-webkit-scrollbar-button:vertical:end:decrement,
+::-webkit-scrollbar-button:horizontal {
+  display: none;
+}
+::-webkit-scrollbar-corner {
+  background: #2c4a3c;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: auto;
+    scrollbar-color: var(--accent) var(--surface-2);
+  }
+}
+ */
 
+
+/* Phone size pass — index only (page by page, 2026-12-31).
+   Scoped to .page-home so other pages keep their size until their turn. */
+@media (max-width: 640px) {
+  body.page-home {
+    padding-top: 96px;
+    line-height: 1.55;
+  }
+  .page-home .header-include {
+    min-height: 0;
+  }
+  .page-home .nav-inner {
+    min-height: 60px;
+    padding: 0.5rem 0.85rem;
+  }
+  .page-home .logo {
+    font-size: 1.35rem;
+    gap: 0.5rem;
+    min-height: 40px;
+  }
+  .page-home .logo-mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .page-home .logo-mark img {
+    width: 22px;
+    height: 22px;
+  }
+  .page-home .nav-toggle {
+    width: 42px;
+    height: 42px;
+  }
+  .page-home .container {
+    width: calc(100% - 32px);
+  }
+  .page-home .hero {
+    padding: 1.75rem 0 2rem;
+  }
+  .page-home .hero h1 {
+    font-size: clamp(2rem, 9.5vw, 2.5rem);
+    line-height: 1.12;
+    margin: 0.5rem 0 0.75rem;
+  }
+  .page-home .hero .lead {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .page-home .section {
+    padding: 2.25rem 0;
+  }
+  .page-home .section-head {
+    margin-bottom: 1.5rem;
+  }
+  .page-home .section-head h2,
+  .page-home .split h2 {
+    font-size: 1.65rem !important;
+    margin: 0.4rem 0 0.6rem;
+  }
+  .page-home .section-head p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .page-home .grid-4 {
+    gap: 0.85rem;
+  }
+  .page-home .card {
+    padding: 1.15rem 1.2rem;
+    border-radius: 14px;
+  }
+  .page-home .card-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+  }
+  .page-home .card h3 {
+    font-size: 1.08rem;
+    margin-bottom: 0.4rem;
+  }
+  .page-home .card p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .page-home .card-link {
+    margin-top: 0.55rem;
+    min-height: 40px;
+    font-size: 0.95rem;
+  }
+  .page-home .split {
+    gap: 1.5rem;
+  }
+  .page-home .split p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    margin-bottom: 0.75rem;
+  }
+  .page-home .panel {
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+  .page-home .panel h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.55rem;
+  }
+  .page-home .panel p {
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .page-home .actions {
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+  .page-home .actions .btn {
+    width: auto;
+    flex: 1 1 140px;
+    min-height: 44px;
+    padding: 0.65rem 0.7rem;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  .page-home .faq-item {
+    margin-bottom: 0.6rem;
+    border-radius: 14px;
+  }
+  .page-home .faq-q {
+    padding: 0.85rem 1rem;
+    min-height: 48px;
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+  .page-home .faq-a p {
+    padding: 0 1rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+  .page-home .cta-band {
+    padding: 1.6rem 1.2rem;
+    border-radius: 20px;
+  }
+  .page-home .cta-band h2 {
+    font-size: 1.55rem;
+    margin-bottom: 0.6rem;
+  }
+  .page-home .cta-band p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .page-home .footer {
+    padding: 2rem 0 1.25rem;
+    border-radius: 22px 22px 0 0;
+  }
+  .page-home .footer-grid {
+    gap: 1.15rem;
+  }
+  .page-home .footer-brand .logo {
+    margin-bottom: 0.75rem;
+  }
+  .page-home .social {
+    margin-top: 0.25rem;
+    gap: 0.5rem;
+  }
+  .page-home .social a {
+    width: 40px;
+    height: 40px;
+  }
+  .page-home .footer h2 {
+    margin-bottom: 0.45rem;
+  }
+  .page-home .footer-col a {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.3rem 0;
+    font-size: 0.95rem;
+  }
+  .page-home .footer p {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  .page-home .footer-bottom {
+    margin-top: 1.4rem;
+    padding-top: 0.9rem;
+    gap: 0.4rem;
+  }
+  .page-home .footer-bottom nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .page-home .dot-nav {
+    gap: 2px;
+  }
+  .page-home .dot-nav button {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: transparent;
+    position: relative;
+  }
+  .page-home .dot-nav button::after {
+    content: '';
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--surface);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .page-home .dot-nav button.active::after {
+    background: var(--surface);
+  }
+}
+
+/* Four pillars in the home hero (2026-12-31).
+   Dark green hero, no color separation: the pillars sit in
+   the hero visual column in the figures' ivory/taupe
+   coloring, base at the hero bottom. Matrix rain passes
+   through the hero like the rest of the site, vanishing
+   only around text, links and the image itself. */
+.page-home .hero {
+  padding-bottom: 0;
+}
+.page-home .hero-copy {
+  padding-bottom: clamp(4rem, 7vw, 6.5rem);
+}
+@media (min-width: 901px) {
+  .page-home .hero-inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.85fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+}
+.page-home .hero-pillars {
+  position: relative;
+  align-self: end;
+  margin: 0;
+}
+.page-home .hero-pillars::before {
+  content: '';
+  position: absolute;
+  inset: -58% 0 0;
+  border: 1px solid rgba(158, 185, 154, 0.22);
+  border-bottom: none;
+  background:
+    linear-gradient(rgba(158, 185, 154, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(158, 185, 154, 0.06) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(242, 232, 213, 0.04), transparent 55%);
+  background-size:
+    44px 44px,
+    44px 44px,
+    100% 100%;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+  pointer-events: none;
+}
+.page-home .hero-pillars::after {
+  content: '';
+  position: absolute;
+  inset: -58% 0 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left top / 22px 2px,
+    linear-gradient(var(--accent), var(--accent)) left top / 2px 22px,
+    linear-gradient(var(--accent), var(--accent)) right top / 22px 2px,
+    linear-gradient(var(--accent), var(--accent)) right top / 2px 22px;
+  background-repeat: no-repeat;
+}
+.page-home .hero-pillars img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 36px rgba(10, 22, 17, 0.5));
+}
+@media (max-width: 900px) {
+  .page-home .hero-pillars {
+    max-width: 440px;
+    margin-inline: auto;
+    width: 100%;
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: 2% 0 0;
+  }
+}
+@media (max-width: 640px) {
+  .page-home .hero {
+    padding-bottom: 0;
+  }
+  .page-home .hero-copy {
+    padding-bottom: 0;
+  }
+  .page-home .hero-pillars {
+    max-width: 300px;
+  }
+}
+
+/* Pillars glass alignment (2026-12-31): desktop glass sits
+   beside the hero text, base level with the lead, never
+   below it; phone glass gets headroom so the hero fills
+   the first frame and the first service card starts
+   below the fold. */
+@media (min-width: 901px) {
+  .page-home .hero-pillars {
+    margin-bottom: clamp(4rem, 7vw, 6.5rem);
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -16% 0 0;
+  }
+}
+@media (max-width: 640px) {
+  .page-home .hero-pillars {
+    max-width: 340px;
+    margin-top: 7.5rem;
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -42% 0 0;
+  }
+}
+
+/* Pillars glass alignment 2 (2026-12-31): desktop frame
+   stretches up to the "With us," headline line, pillars
+   raised a little; phone hero package slightly smaller
+   for iPhone composition. */
+@media (min-width: 901px) {
+  .page-home .hero-pillars {
+    margin-bottom: calc(clamp(4rem, 7vw, 6.5rem) + 2rem);
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -60% 0 0;
+  }
+}
+@media (max-width: 640px) {
+  .page-home .hero h1 {
+    font-size: clamp(2.15rem, 9.2vw, 2.6rem);
+  }
+  .page-home .hero .lead {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .page-home .hero {
+    padding-bottom: 2.75rem;
+  }
+  .page-home .hero-pillars {
+    max-width: 315px;
+    margin-top: 5.25rem;
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -34% 0 0;
+  }
+}
+
+/* Hero text 90% (2026-12-31): every hero text element
+   scaled to 0.9x, index only. Eyebrow/buttons/points are
+   currently commented out; scaled anyway for restore. */
+.page-home .hero h1 {
+  font-size: clamp(2.475rem, 5.58vw, 4.5rem);
+}
+.page-home .hero .lead {
+  font-size: clamp(0.945rem, 1.44vw, 1.098rem);
+}
+.page-home .hero .eyebrow {
+  font-size: 0.702rem;
+}
+.page-home .hero .btn {
+  font-size: 0.9rem;
+}
+.page-home .hero .hero-points {
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .page-home .hero h1 {
+    font-size: clamp(1.935rem, 8.28vw, 2.34rem);
+  }
+  .page-home .hero .lead {
+    font-size: 0.882rem;
+  }
+}
+@media (min-width: 901px) {
+  /* Realign glass top to the smaller "With us," line. */
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -43.2% 0 0;
+  }
+}
+@media (max-width: 640px) {
+  /* Keep first service card below the iPhone fold. */
+  .page-home .hero {
+    padding-bottom: 7.15rem;
+  }
+}
+
+/* Hero text another 5% (2026-12-31): every hero text
+   element scaled to 0.95x of the 90% sizes, index only.
+   Eyebrow/buttons/points commented out; scaled anyway. */
+.page-home .hero h1 {
+  font-size: clamp(2.35125rem, 5.301vw, 4.275rem);
+}
+.page-home .hero .lead {
+  font-size: clamp(0.89775rem, 1.368vw, 1.0431rem);
+}
+.page-home .hero .eyebrow {
+  font-size: 0.6669rem;
+}
+.page-home .hero .btn {
+  font-size: 0.855rem;
+}
+.page-home .hero .hero-points {
+  font-size: 0.855rem;
+}
+@media (max-width: 640px) {
+  .page-home .hero h1 {
+    font-size: clamp(1.83825rem, 7.866vw, 2.223rem);
+  }
+  .page-home .hero .lead {
+    font-size: 0.8379rem;
+  }
+}
+@media (min-width: 901px) {
+  /* Realign glass top to the smaller "With us," line. */
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -35.87% 0 0;
+  }
+}
+
+/* Pillars 20% smaller on phone (2026-12-31): image
+   315px -> 252px wide. The glass frame keeps its exact
+   position and height, so the smaller pillars sit on
+   the same base line with more headroom inside the
+   frame; margin-top absorbs the height loss so the
+   base line and first card stay put below the iPhone
+   fold. Desktop unchanged. */
+@media (max-width: 640px) {
+  .page-home .hero-pillars {
+    max-width: 252px;
+    margin-top: 7.78rem;
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -67.8% 0 0;
+  }
+}
+
+/* Pillars 10% bigger on phone (2026-12-31): image
+   252px -> 277.2px wide. The glass frame keeps its
+   exact position, height and base line; margin-top
+   absorbs the height gain and the frame inset is
+   retuned so headroom shrinks inside the same frame.
+   First card stays below the iPhone fold.
+   Desktop unchanged. */
+@media (max-width: 640px) {
+  .page-home .hero-pillars {
+    max-width: 277.2px;
+    margin-top: 6.77rem;
+  }
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -52.6% 0 0;
+  }
+}
+
+/* Cards max-width 60% (2026-12-31): home service
+   cards capped at 60% of their grid cell and centered
+   in it, desktop and phone. Scoped to .page-home so
+   other pages keep full-width cards. */
+.page-home .card {
+  width: 100%;
+  max-width: 60%;
+  justify-self: center;
+}
+
+/* Card row 60% (2026-12-31): replaces the per-card
+   60% cap. The whole home service-card row is 60% of
+   the container and centered; cards fill their cells
+   at full width again. Two columns on desktop so each
+   card keeps sane proportions inside the narrower row
+   instead of becoming a narrow tower. Phone stays one
+   column inside the 60% row. Scoped to .page-home. */
+.page-home .grid-4 {
+  max-width: 60%;
+  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.page-home .card {
+  width: 100%;
+  max-width: none;
+  justify-self: stretch;
+}
+@media (max-width: 640px) {
+  .page-home .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Hero headline another 10% (2026-12-31): H1 incl.
+   "With us," accent scaled to 0.9x again, index only.
+   Sub-text (.lead) deliberately untouched. Eyebrow,
+   buttons and hero-points are commented out and left
+   at their current sizes. */
+.page-home .hero h1 {
+  font-size: clamp(2.116125rem, 4.7709vw, 3.8475rem);
+}
+@media (max-width: 640px) {
+  .page-home .hero h1 {
+    font-size: clamp(1.654425rem, 7.0794vw, 2.0007rem);
+  }
+}
+@media (min-width: 901px) {
+  /* Realign glass top to the smaller "With us," line. */
+  .page-home .hero-pillars::before,
+  .page-home .hero-pillars::after {
+    inset: -24.45% 0 0;
+  }
+}
+@media (max-width: 640px) {
+  /* Smaller headline pulls everything up; keep the
+     first service card below the iPhone fold. */
+  .page-home .hero {
+    padding-bottom: 8rem;
+  }
+}
+
+/* Cards: desktop original, mobile 2x2 (2026-12-31):
+   Arsham clarified desktop card sizes were alright and
+   only mobile needed changing. Desktop reverts to the
+   original full-container row, four across (two across
+   at tablet widths, as before). Phone gets a 2x2 grid
+   at full container width with compact padding and
+   text, so cards are neither occupying the whole
+   screen one by one nor too small to read. Scoped to
+   .page-home; hero and pillars untouched. */
+.page-home .grid-4 {
+  max-width: none;
+  margin-inline: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 1080px) {
+  .page-home .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .page-home .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .page-home .card {
+    padding: 0.95rem 0.85rem;
+    border-radius: 14px;
+  }
+  .page-home .card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    margin-bottom: 0.6rem;
+  }
+  .page-home .card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 0.35rem;
+  }
+  .page-home .card p {
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  .page-home .card-link {
+    margin-top: 0.45rem;
+    min-height: 40px;
+    font-size: 0.86rem;
+  }
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
+}
+
+input:invalid:not(:placeholder-shown) {
+  border-color: var(--accent);
+}
+
+/* Card trim + equal heights + phone lead (2026-12-31):
+   agreed Arsham/Amir UX pass. Card copy trimmed to
+   ~25 words each in index.html; all four cards share
+   one height (desktop 4-across and mobile 2x2) with
+   links pinned to the card bottom. Phone hero lead
+   back to 15px for readability; desktop lead and H1
+   unchanged. Scoped to .page-home. */
+.page-home .grid-4 {
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+.page-home .card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.page-home .card-link {
+  margin-top: auto;
+}
+@media (max-width: 640px) {
+  .page-home .hero .lead {
+    font-size: 0.9375rem; /* 15px */
+  }
+}

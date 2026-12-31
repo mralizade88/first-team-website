@@ -207,20 +207,26 @@ ${details}
   let lastFrame = 0;
   let blockers = [];
 
-function collectBlockers() {
-  const selector = 'h1,h2,h3,h4,h5,h6,p,li,a,button,img,.card,.team-card,.panel';
-  blockers = [...document.querySelectorAll(selector)]
-    .map((el) => {
-      const r = el.getBoundingClientRect();
-      return {
-        left: r.left + window.scrollX - 24,
-        right: r.right + window.scrollX + 24,
-        top: r.top + window.scrollY - 24,
-        bottom: r.bottom + window.scrollY + 24,
-      };
-    })
-    .filter((r) => r.right > r.left && r.bottom > r.top);
-}
+  /* Rain enters glassy boxes (.panel, .cta-band, .trust-strip) and
+     only disappears around the text and controls inside them, so
+     blockers are text-bearing elements, never whole boxes. */
+  function collectBlockers() {
+    const selector =
+      'h1, h2, h3, h4, h5, h6, p, li, a, button, img, label, input, ' +
+      'select, textarea, strong, .eyebrow, .kicker, .card-icon, ' +
+      '.step-num, .team-role, .trust-item';
+    blockers = [...document.querySelectorAll(selector)]
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return {
+          left: r.left + window.scrollX - 24,
+          right: r.right + window.scrollX + 24,
+          top: r.top + window.scrollY - 24,
+          bottom: r.bottom + window.scrollY + 24,
+        };
+      })
+      .filter((r) => r.right > r.left && r.bottom > r.top);
+  }
 
   function resize() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -255,9 +261,9 @@ function collectBlockers() {
         const y = stream.y - trail * fontSize;
         if (y < -fontSize || y > height) continue;
         const blocked = blockers.some(
-  (r) => stream.x > r.left && stream.x < r.right && y > r.top && y < r.bottom,
-);
-if (blocked) continue;
+          (r) => stream.x > r.left && stream.x < r.right && y > r.top && y < r.bottom,
+        );
+        if (blocked) continue;
         const opacity = 0.025 + (1 - trail / stream.length) * 0.26;
         context.fillStyle = `rgba(231, 220, 200, ${opacity})`;
         context.fillText(Math.random() < 0.5 ? '0' : '1', stream.x, y);
