@@ -330,25 +330,25 @@ ${details}
   start();
 })();
 /* Team card typewriter — desktop hover only */
-if (window.matchMedia('(min-width: 901px) and (hover: hover)').matches) {
-  document.querySelectorAll('.team-card').forEach((card) => {
-    const p = card.querySelector('.team-info p');
-    if (!p) return;
-    const fullText = p.textContent.trim();
-    let timer;
-    card.addEventListener('mouseenter', () => {
-      clearInterval(timer);
-      p.textContent = '';
-      let i = 0;
-      timer = setInterval(() => {
-        p.textContent = fullText.slice(0, ++i);
-        if (i >= fullText.length) clearInterval(timer);
-      }, 18);
-    });
-    card.addEventListener('mouseleave', () => {
-      clearInterval(timer);
-      p.textContent = fullText;
-    });
-  });
-}
+// if (window.matchMedia('(min-width: 901px) and (hover: hover)').matches) {
+//   document.querySelectorAll('.team-card').forEach((card) => {
+//     const p = card.querySelector('.team-info p');
+//     if (!p) return;
+//     const fullText = p.textContent.trim();
+//     let timer;
+//     card.addEventListener('mouseenter', () => {
+//       clearInterval(timer);
+//       p.textContent = '';
+//       let i = 0;
+//       timer = setInterval(() => {
+//         p.textContent = fullText.slice(0, ++i);
+//         if (i >= fullText.length) clearInterval(timer);
+//       }, 18);
+//     });
+//     card.addEventListener('mouseleave', () => {
+//       clearInterval(timer);
+//       p.textContent = fullText;
+//     });
+//   });
+// }
 

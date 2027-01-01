@@ -19,10 +19,11 @@
 (() => {
   const slot = document.querySelector('.header-include');
   if (!slot) return;
+  const scriptSrc = document.currentScript.src;
 
   // Resolve the partial relative to this script (js/header.js),
   // so it still works if a page ever lives in a subfolder.
-  const headerUrl = new URL('../partials/header.html', document.currentScript.src);
+  const headerUrl = new URL('../partials/header.html', scriptSrc);
 
   fetch(headerUrl)
     .then((response) => {
@@ -39,6 +40,7 @@
       slot.replaceWith(template.content);
 
       markCurrentPage();
+      fixPartialLinks(document.querySelector('.site-header'));
       initMobileNav();
       initSmartNav();
     })
@@ -49,6 +51,34 @@
         'Open the site through Live Server or another local server, ' +
         'not by double-clicking the HTML file.</p>';
     });
+
+
+  /* Partial links are written as if from the site root, but side pages
+     live one folder down (SIDE PAGES/), where plain relative links
+     would resolve inside that folder. Rewrite them against the site
+     root (derived from this script's own URL, so subpath hosting and
+     Live Server both work). Side pages get their folder prefix. */
+  function fixPartialLinks(scope) {
+    if (!scope) return;
+    const rootUrl = new URL('../', scriptSrc);
+    const sidePages = [
+      'web-design.html',
+      'website-redesign.html',
+      'ui-ux-design.html',
+      'seo.html',
+      'privacy.html',
+      'terms.html',
+      '404.html',
+    ];
+    scope.querySelectorAll('a[href], img[src]').forEach((el) => {
+      const attr = el.hasAttribute('href') ? 'href' : 'src';
+      const value = el.getAttribute(attr);
+      if (!value || value.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(value)) return;
+      const clean = value.split(/[?#]/)[0];
+      const path = sidePages.includes(clean) ? `SIDE%20PAGES/${value}` : value;
+      el.setAttribute(attr, new URL(path, rootUrl).href);
+    });
+  }
 
   /* Highlight the nav link for the current page. */
   function markCurrentPage() {

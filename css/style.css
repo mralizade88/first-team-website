@@ -1,5 +1,3 @@
-/* Nova — preserved palette: deep green, cream, sage and terracotta. */
-*,
 *::before,
 *::after {
   box-sizing: border-box;
@@ -239,7 +237,6 @@ p {
   text-underline-offset: 4px;
 }
 
-/* Header / footer placeholders (filled by js/header.js and js/footer.js) */
 .header-include {
   min-height: 86px;
 }
@@ -258,7 +255,6 @@ p {
   font-weight: 700;
 }
 
-/* Header */
 .site-header {
   position: fixed;
   top: 14px;
@@ -399,7 +395,6 @@ p {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-/* Hero and page heroes */
 .hero {
   position: relative;
   overflow: hidden;
@@ -530,7 +525,6 @@ p {
   font-size: 0.9rem;
 }
 
-/* Cards and grids */
 .grid-2,
 .grid-3,
 .grid-4 {
@@ -661,7 +655,6 @@ p {
   color: var(--muted);
 }
 
-/* Process */
 .steps {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -746,7 +739,6 @@ p {
   }
 }
 
-/* Services */
 .svc-list {
   display: grid;
 }
@@ -830,7 +822,7 @@ p {
   text-underline-offset: 4px;
 }
 
-/* Work */
+
 .work-hero-card {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
@@ -936,104 +928,105 @@ p {
   color: #fff;
 }
 
-/* Team */
 .team-grid {
+  --team-max-width: 1900px;
+  --team-side-gap: 45px;
+  --team-card-gap: 0.8rem;
+  --photo-ratio: 4 / 6;
+  --info-overlap: -20%;
+  --statue-scale: 1.11;
+
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
+  gap: var(--team-card-gap);
   align-items: stretch;
-  width: min(1800px, calc(100vw - 24px));
+  width: min(var(--team-max-width), calc(100vw - var(--team-side-gap) * 2));
   margin-left: 50%;
   transform: translateX(-50%);
 }
 .team-card {
-  background: transparent;
-  color: var(--text-on-surface);
-  border-radius: 24px;
-  overflow: visible;
-  border: 1px solid rgba(55, 93, 75, 0.14);
   display: flex;
   flex-direction: column;
-  transition:
-    transform 0.3s var(--ease),
-    box-shadow 0.3s;
+  background: transparent;
+  color: var(--text-on-surface);
+  border: 1px solid rgba(55, 93, 75, 0.14);
+  border-radius: 24px;
+  overflow: visible;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s;
 }
 .team-card:has(.team-photo img:hover, .team-info:hover) {
   transform: translateY(-15px);
 }
 .team-photo {
   position: relative;
-  aspect-ratio: 4 / 5;
-  clip-path: inset(-45% 0 0 0);
+  width: 100%;
+  margin: 0;
+  aspect-ratio: var(--photo-ratio);
+  overflow: hidden;
+  clip-path: inset(-100% 0 0 0);
+  transition: transform 0.4s var(--ease);
+}
+.team-card:hover .team-photo {
+  transform: translateY(-5px) scale(1.07);
 }
 .team-photo img {
   width: 100%;
   height: 100%;
-  max-width: none;
-  margin-left: 0;
-  margin-bottom:-37%;
-  position: relative;
-  z-index: 1;
+  display: block;
   object-fit: cover;
   object-position: center top;
 }
- .team-grid .team-card:nth-child(1) .team-photo img { transform: translateY(7%); /*clip-path: polygon(27% 26%, 76% 26%, 75% 41%, 71% 53%, 68% 64%, 81% 76%, 95% 88%, 95% 100%, 3% 100%, 3% 88%, 11% 76%, 33% 64%, 27% 53%, 28% 41%);  */}
- .team-grid .team-card:nth-child(2) .team-photo img { transform: translateY(6%); /*clip-path: polygon(45% 2%, 65% 2%, 73% 41%, 70% 53%, 69% 64%, 83% 76%, 95% 88%, 95% 100%, 6% 100%, 6% 88%, 17% 76%, 37% 64%, 30% 53%, 27% 41%, 23% 29%, 27% 17%);  */}
- .team-grid .team-card:nth-child(3) .team-photo img { transform: translateY(10%); /*clip-path: polygon(40% 20%, 71% 20%, 76% 35%, 70% 47%, 68% 59%, 74% 70%, 91% 82%, 93% 100%, 6% 100%, 9% 82%, 19% 70%, 32% 59%, 27% 47%, 27% 35%);  */}
- .team-grid .team-card:nth-child(4) .team-photo img { transform: translateY(5%); /*clip-path: polygon(23% 26%, 75% 32%, 75% 47%, 71% 59%, 63% 70%, 87% 82%, 93% 100%, 7% 100%, 12% 82%, 35% 70%, 32% 59%, 29% 47%, 25% 35%);  */}
+/* Per-statue vertical alignment: bigger % = statue lower */
+.team-grid .team-card:nth-child(1) .team-photo img { transform: translateY(7%) scale(var(--statue-scale)); }
+.team-grid .team-card:nth-child(2) .team-photo img { transform: translateY(6%) scale(var(--statue-scale)); }
+.team-grid .team-card:nth-child(3) .team-photo img { transform: translateY(10%) scale(var(--statue-scale)); }
+.team-grid .team-card:nth-child(4) .team-photo img { transform: translateY(5%) scale(var(--statue-scale)); }
 
 .team-info {
-  padding: 3rem;
   position: relative;
   z-index: 2;
-  background: var(--surface);
-  margin-top: -1%;
-  border: 1px solid rgba(55, 93, 75, 0.14);
-  border-radius: 24px;
-  padding-top: 1.2rem;
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  flex: 1;
-  transition: .3s ease;
+  margin-top: var(--info-overlap);
+  padding: 1.2rem;
+  background: var(--surface);
+  border: 1px solid rgba(55, 93, 75, 0.14);
+  border-radius: 24px;
+  transition: 0.3s ease;
 }
 .team-info h3 {
   font-size: 130%;
-  text-align:center;
   font-weight: 900;
+  text-align: center;
 }
 .team-role {
-  text-align: center;
   font-size: 100%;
   font-weight: 800;
-  /* letter-spacing: 0.1em; */
+  text-align: center;
   color: var(--accent);
 }
-/* .team-info p {
+.team-info p {
   color: var(--muted-on-surface);
   font-size: 0.94rem;
-  font-weight: 300;
-  line-height: 20px;
-} */
-@media (min-width: 901px) and (hover: hover) {
-  .team-info p {
-    max-height: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: max-height 0.45s var(--ease), opacity 0.3s;
-  }
-  /* .team-card:hover .team-info p {
-    max-height: 160px;
-    opacity: 1;
-  } */
-  .team-photo {
-    transition: transform 0.4s var(--ease);
-  }
-  .team-card:hover .team-photo {
-    transform: translateY(-5px) scale(1.07);
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-/* FAQ */
+@media (max-width: 640px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+    --team-side-gap: 16px;
+  }
+  .team-card:hover .team-photo {
+    transform: none; 
+  }
+}
 .faq {
   max-width: 820px;
   margin: 0 auto;
@@ -1086,7 +1079,6 @@ p {
   color: var(--muted-on-surface);
 }
 
-/* CTA, forms, footer */
 .cta-band {
   position: relative;
   overflow: hidden;
@@ -1297,10 +1289,6 @@ textarea:focus {
   flex-wrap: wrap;
 }
 
-/* =========================
-   FOOTER SOCIAL ICONS
-========================= */
-
 .footer-brand {
   display: flex;
   flex-direction: column;
@@ -1354,7 +1342,6 @@ textarea:focus {
   transform: translateY(-5px);
 }
 
-/* Keyboard accessibility */
 .social a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -1379,8 +1366,6 @@ textarea:focus {
   }
 }
 
-
-/* Reveal only when JS is available. */
 .js .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -1455,24 +1440,34 @@ textarea:focus {
   .nav-toggle {
     display: block;
   }
-  .nav-links {
-    position: absolute;
-    top: calc(100% + 10px);
-    left: 0;
-    right: 0;
-    display: none;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    background: var(--surface);
-    border: 1px solid rgba(55, 93, 75, 0.16);
-    border-radius: 16px;
-    padding: 0.7rem;
-    box-shadow: var(--shadow);
-  }
-  .nav-links.open {
-    display: flex;
-  }
+ .nav-links {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: auto;
+  right: 0;
+  width: max-content;
+  min-width: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  background: var(--surface);
+  border: 1px solid rgba(55, 93, 75, 0.16);
+  border-radius: 16px;
+  padding: 0.6rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-7px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+.nav-links.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
   .nav-links a {
     padding: 0.85rem 1rem;
     border-radius: 10px;
@@ -1597,9 +1592,6 @@ textarea:focus {
   }
 }
 
-/* Stacked sticky panels (Jacob & Co style): each main section sticks
-   while the next slides over it. --panel-top is set in js/main.js so
-   panels taller than the viewport scroll fully before sticking. */
 main > section.stack-panel {
   position: sticky;
   top: var(--panel-top, 0px);
@@ -1621,7 +1613,7 @@ main > section.trust-strip.stack-panel {
   z-index: 50;
   background: var(--bg);
 }
-/* Fixed header: hides on scroll down, returns on scroll up. */
+
 .header-include {
   position: sticky;
   top: 0;
@@ -1631,7 +1623,7 @@ main > section.trust-strip.stack-panel {
 .header-include.header-hidden {
   transform: translateY(-120%);
 }
-/* Dot navigation, fixed right-centre. */
+
 .dot-nav {
   position: fixed;
   right: 18px;
@@ -1741,74 +1733,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* ::-webkit-scrollbar {
-  width: 15px;
-  height: 15px;
-}
-::-webkit-scrollbar-track {
-  background-color: var(--surface-2);
-  background-image:
-    repeating-linear-gradient(
-      90deg,
-      rgba(226, 196, 162, 0.6) 0 1px,
-      #f7f0e3 1px 3px,
-      rgba(231, 220, 200, 0.9) 3px 4px
-    ),
-    linear-gradient(90deg, #ab9b8a, #fff8ea 48%, #ab9b8a);
-  border-left: 1px solid #ab9b8a;
-}
-::-webkit-scrollbar-thumb {
-  border: 1px solid #ab9b8a;
-  border-radius: 2px;
-  background-color: var(--surface-2);
-  background-image:
-    url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2715%27%20height%3D%27600%27%20viewBox%3D%270%200%2015%20600%27%3E%3Cpath%20d%3D%27M1.0%2010.0%20L9.2%2035.4%20L-1.2%2059.9%20L-1.2%2086.6%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%2060.0%20L4.6%2077.0%20L8.5%2093.8%20L4.3%20110.7%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20130.0%20L4.7%20149.0%20L-4.1%20166.2%20L1.9%20184.6%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20210.0%20L0.1%20227.6%20L-2.7%20245.1%20L-11.3%20260.5%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20300.0%20L-11.2%20323.0%20L-20.5%20347.2%20L-24.1%20373.0%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20390.0%20L12.3%20404.4%20L25.0%20417.6%20L23.7%20435.9%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20480.0%20L-8.2%20501.8%20L-17.9%20523.4%20L-30.4%20543.5%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M1.0%20550.0%20L-17.4%20566.0%20L-28.0%20587.8%20L-37.9%20610.1%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M7.0%20120.0%20L-4.2%20136.6%20L-18.3%20150.7%20L-33.6%20163.6%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M7.0%20280.0%20L14.5%20298.5%20L19.3%20317.9%20L20.4%20337.9%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M7.0%20440.0%20L-0.2%20458.7%20L-6.0%20477.8%20L-23.0%20488.4%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%202.0%20L17.7%208.8%20L35.0%2016.8%20L42.4%2034.3%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%2018.0%20L2.5%2038.2%20L0.4%2058.4%20L8.0%2077.3%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%2035.0%20L-15.4%2042.2%20L-26.8%2054.8%20L-41.7%2063.1%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%20260.0%20L8.8%20276.5%20L14.8%20294.1%20L14.5%20312.8%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%20295.0%20L-5.7%20318.0%20L-17.6%20338.5%20L-18.4%20362.1%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M0.0%20330.0%20L-0.3%20347.7%20L0.3%20365.3%20L-0.0%20383.0%27%20stroke%3D%27%23cd7349%27%20stroke-width%3D%278%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27%2F%3E%3C%2Fsvg%3E"),
-    repeating-linear-gradient(
-      90deg,
-      rgba(226, 196, 162, 0.6) 0 1px,
-      #f7f0e3 1px 3px,
-      rgba(231, 220, 200, 0.9) 3px 4px
-    ),
-    linear-gradient(90deg, #ab9b8a, #fff8ea 48%, #ab9b8a);
-  background-size: 15px 100%, auto, auto;
-  background-repeat: no-repeat, repeat, repeat;
-}
-::-webkit-scrollbar-thumb:hover {
-  box-shadow: inset 0 0 0 1px rgba(255, 248, 234, 0.7);
-}
-::-webkit-scrollbar-button:vertical {
-  display: block;
-  height: 24px;
-  background-color: #2c4a3c;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 18px 24px;
-}
-::-webkit-scrollbar-button:vertical:start:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24' viewBox='0 0 18 24'%3E%3Crect x='0' y='1' width='18' height='3' fill='%23f2e8d5'/%3E%3Crect x='1' y='4' width='16' height='2' fill='%23ab9b8a'/%3E%3Ccircle cx='4' cy='11' r='3.2' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Ccircle cx='4' cy='11' r='1.1' fill='%23cd7349'/%3E%3Ccircle cx='14' cy='11' r='3.2' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Ccircle cx='14' cy='11' r='1.1' fill='%23cd7349'/%3E%3Crect x='2' y='16' width='14' height='2' fill='%23ab9b8a'/%3E%3Crect x='3' y='19' width='12' height='2' fill='%23e7dcc8'/%3E%3C/svg%3E");
-}
-::-webkit-scrollbar-button:vertical:end:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='24' viewBox='0 0 18 24'%3E%3Crect x='3' y='2' width='12' height='2' fill='%23e7dcc8'/%3E%3Cellipse cx='9' cy='7' rx='7' ry='2.6' fill='none' stroke='%23f2e8d5' stroke-width='1.4'/%3E%3Crect x='2' y='11' width='14' height='2' fill='%23ab9b8a'/%3E%3Cpath d='M3 14h12l2 4H1z' fill='%23e7dcc8'/%3E%3Crect x='0' y='19' width='18' height='3' fill='%23f2e8d5'/%3E%3C/svg%3E");
-}
-::-webkit-scrollbar-button:vertical:start:increment,
-::-webkit-scrollbar-button:vertical:end:decrement,
-::-webkit-scrollbar-button:horizontal {
-  display: none;
-}
-::-webkit-scrollbar-corner {
-  background: #2c4a3c;
-}
-@supports not selector(::-webkit-scrollbar) {
-  html {
-    scrollbar-width: auto;
-    scrollbar-color: var(--accent) var(--surface-2);
-  }
-}
- */
-
-
-/* Phone size pass — index only (page by page, 2026-12-31).
-   Scoped to .page-home so other pages keep their size until their turn. */
 @media (max-width: 640px) {
   body.page-home {
     padding-top: 96px;
@@ -2021,12 +1945,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Four pillars in the home hero (2026-12-31).
-   Dark green hero, no color separation: the pillars sit in
-   the hero visual column in the figures' ivory/taupe
-   coloring, base at the hero bottom. Matrix rain passes
-   through the hero like the rest of the site, vanishing
-   only around text, links and the image itself. */
 .page-home .hero {
   padding-bottom: 0;
 }
@@ -2103,11 +2021,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Pillars glass alignment (2026-12-31): desktop glass sits
-   beside the hero text, base level with the lead, never
-   below it; phone glass gets headroom so the hero fills
-   the first frame and the first service card starts
-   below the fold. */
 @media (min-width: 901px) {
   .page-home .hero-pillars {
     margin-bottom: clamp(4rem, 7vw, 6.5rem);
@@ -2128,10 +2041,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Pillars glass alignment 2 (2026-12-31): desktop frame
-   stretches up to the "With us," headline line, pillars
-   raised a little; phone hero package slightly smaller
-   for iPhone composition. */
 @media (min-width: 901px) {
   .page-home .hero-pillars {
     margin-bottom: calc(clamp(4rem, 7vw, 6.5rem) + 2rem);
@@ -2162,9 +2071,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Hero text 90% (2026-12-31): every hero text element
-   scaled to 0.9x, index only. Eyebrow/buttons/points are
-   currently commented out; scaled anyway for restore. */
 .page-home .hero h1 {
   font-size: clamp(2.475rem, 5.58vw, 4.5rem);
 }
@@ -2189,22 +2095,17 @@ main > section.trust-strip.stack-panel {
   }
 }
 @media (min-width: 901px) {
-  /* Realign glass top to the smaller "With us," line. */
   .page-home .hero-pillars::before,
   .page-home .hero-pillars::after {
     inset: -43.2% 0 0;
   }
 }
 @media (max-width: 640px) {
-  /* Keep first service card below the iPhone fold. */
   .page-home .hero {
     padding-bottom: 7.15rem;
   }
 }
 
-/* Hero text another 5% (2026-12-31): every hero text
-   element scaled to 0.95x of the 90% sizes, index only.
-   Eyebrow/buttons/points commented out; scaled anyway. */
 .page-home .hero h1 {
   font-size: clamp(2.35125rem, 5.301vw, 4.275rem);
 }
@@ -2229,20 +2130,12 @@ main > section.trust-strip.stack-panel {
   }
 }
 @media (min-width: 901px) {
-  /* Realign glass top to the smaller "With us," line. */
   .page-home .hero-pillars::before,
   .page-home .hero-pillars::after {
     inset: -35.87% 0 0;
   }
 }
 
-/* Pillars 20% smaller on phone (2026-12-31): image
-   315px -> 252px wide. The glass frame keeps its exact
-   position and height, so the smaller pillars sit on
-   the same base line with more headroom inside the
-   frame; margin-top absorbs the height loss so the
-   base line and first card stay put below the iPhone
-   fold. Desktop unchanged. */
 @media (max-width: 640px) {
   .page-home .hero-pillars {
     max-width: 252px;
@@ -2254,13 +2147,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Pillars 10% bigger on phone (2026-12-31): image
-   252px -> 277.2px wide. The glass frame keeps its
-   exact position, height and base line; margin-top
-   absorbs the height gain and the frame inset is
-   retuned so headroom shrinks inside the same frame.
-   First card stays below the iPhone fold.
-   Desktop unchanged. */
 @media (max-width: 640px) {
   .page-home .hero-pillars {
     max-width: 277.2px;
@@ -2272,23 +2158,12 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Cards max-width 60% (2026-12-31): home service
-   cards capped at 60% of their grid cell and centered
-   in it, desktop and phone. Scoped to .page-home so
-   other pages keep full-width cards. */
 .page-home .card {
   width: 100%;
   max-width: 60%;
   justify-self: center;
 }
 
-/* Card row 60% (2026-12-31): replaces the per-card
-   60% cap. The whole home service-card row is 60% of
-   the container and centered; cards fill their cells
-   at full width again. Two columns on desktop so each
-   card keeps sane proportions inside the narrower row
-   instead of becoming a narrow tower. Phone stays one
-   column inside the 60% row. Scoped to .page-home. */
 .page-home .grid-4 {
   max-width: 60%;
   margin-inline: auto;
@@ -2305,11 +2180,6 @@ main > section.trust-strip.stack-panel {
   }
 }
 
-/* Hero headline another 10% (2026-12-31): H1 incl.
-   "With us," accent scaled to 0.9x again, index only.
-   Sub-text (.lead) deliberately untouched. Eyebrow,
-   buttons and hero-points are commented out and left
-   at their current sizes. */
 .page-home .hero h1 {
   font-size: clamp(2.116125rem, 4.7709vw, 3.8475rem);
 }
@@ -2319,29 +2189,17 @@ main > section.trust-strip.stack-panel {
   }
 }
 @media (min-width: 901px) {
-  /* Realign glass top to the smaller "With us," line. */
   .page-home .hero-pillars::before,
   .page-home .hero-pillars::after {
     inset: -24.45% 0 0;
   }
 }
 @media (max-width: 640px) {
-  /* Smaller headline pulls everything up; keep the
-     first service card below the iPhone fold. */
   .page-home .hero {
     padding-bottom: 8rem;
   }
 }
 
-/* Cards: desktop original, mobile 2x2 (2026-12-31):
-   Arsham clarified desktop card sizes were alright and
-   only mobile needed changing. Desktop reverts to the
-   original full-container row, four across (two across
-   at tablet widths, as before). Phone gets a 2x2 grid
-   at full container width with compact padding and
-   text, so cards are neither occupying the whole
-   screen one by one nor too small to read. Scoped to
-   .page-home; hero and pillars untouched. */
 .page-home .grid-4 {
   max-width: none;
   margin-inline: 0;
@@ -2394,13 +2252,6 @@ input:invalid:not(:placeholder-shown) {
   border-color: var(--accent);
 }
 
-/* Card trim + equal heights + phone lead (2026-12-31):
-   agreed Arsham/Amir UX pass. Card copy trimmed to
-   ~25 words each in index.html; all four cards share
-   one height (desktop 4-across and mobile 2x2) with
-   links pinned to the card bottom. Phone hero lead
-   back to 15px for readability; desktop lead and H1
-   unchanged. Scoped to .page-home. */
 .page-home .grid-4 {
   grid-auto-rows: 1fr;
   align-items: stretch;
